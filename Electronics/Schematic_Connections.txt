@@ -1,0 +1,144 @@
+3D PRINTER CONTROLLER (RASPBERRY PI PICO) - CONNECTION LIST
+Taken from the uploaded schematic, exactly as drawn.
+(NC = not connected in the schematic)
+
+=====================================================================
+1. PARTS LIST
+=====================================================================
+U1        Raspberry Pi Pico
+M1-M5     TMC2225 stepper driver modules (5)
+J1-J5     1x4 motor headers (J1=M5, J2=M4, J3=M3, J4=M2, J5=M1)
+J6-J10    1x2 headers between MS1 and MS2 (J6=M5, J7=M4, J8=M3, J9=M2, J10=M1)
+J11       Hotend thermistor (1x2)
+J12       Bed thermistor (1x2)
+J13       Bed MOSFET signal (1x2)
+J14       Hotend MOSFET signal (1x2)
+J15-J17   Endstops (1x2 each)
+C1-C5     100uF capacitors, one per driver VM pin
+C6, C7    100nF capacitors (thermistor filters)
+R1, R2    4.7k resistors (thermistor pull-ups)
+
+=====================================================================
+2. PICO (U1) PIN BY PIN
+=====================================================================
+Left side (pins 1-20)
+ 1  GP0        NC
+ 2  GP1        EN net (goes to EN of M1, M2, M3, M4, M5)
+ 3  GND        NC
+ 4  GP2        M5 STEP
+ 5  GP3        M5 DIR
+ 6  GP4        M4 STEP
+ 7  GP5        M4 DIR
+ 8  GND        NC
+ 9  GP6        M3 STEP
+10  GP7        M3 DIR
+11  GP8        M2 STEP
+12  GP9        M2 DIR
+13  GND        NC
+14  GP10       M1 DIR
+15  GP11       M1 STEP
+16  GP12       NC
+17  GP13       NC
+18  GND        NC
+19  GP14       NC
+20  GP15       NC
+
+Right side (pins 21-40)
+21  GP16       J13 pin 1 (Bed MOSFET signal)
+22  GP17       J14 pin 1 (Hotend MOSFET signal)
+23  GND        NC
+24  GP18       J15 pin 1 (Endstop)
+25  GP19       J16 pin 1 (Endstop)
+26  GP20       J17 pin 1 (Endstop)
+27  GP21       NC
+28  GND        NC
+29  GP22       NC
+30  RUN        NC
+31  GP26       J11 pin 2 (Hotend thermistor node)
+32  GP27       J12 pin 2 (Bed thermistor node)
+33  AGND       NC
+34  GP28       NC
+35  ADC_VREF   NC
+36  3V3        NC
+37  3V3_EN     NC
+38  GND        NC
+39  VSYS       NC
+40  VBUS       NC
+
+=====================================================================
+3. STEPPER DRIVERS (same pattern for M1 to M5)
+=====================================================================
+Driver pin        Connection
+ 1  EN            EN net (Pico GP1, shared by all five)
+ 2  MS1           Jumper header pin 2 (J10/J9/J8/J7/J6)
+ 3  MS2           Jumper header pin 1 (J10/J9/J8/J7/J6)
+ 4  PDN_UART      NC
+ 5  PDN_UART      NC
+ 6  CLK           GND
+ 7  STEP          Pico pin (see table below)
+ 8  DIR           Pico pin (see table below)
+ 9  GND           GND
+10  VIO           +3.3V
+11  A2            Motor header pin 4
+12  A1            Motor header pin 3
+13  B1            Motor header pin 2
+14  B2            Motor header pin 1
+15  GND           GND
+16  VM            +24V (and capacitor, see below)
+
+Per-driver assignments
+Driver   STEP    DIR     MS header   Motor header   VM capacitor
+M1       GP11    GP10    J10         J5             C5 (VM to GND)
+M2       GP8     GP9     J9          J4             C4 (VM to GND)
+M3       GP6     GP7     J8          J3             C3 (VM to GND)
+M4       GP4     GP5     J7          J2             C2 (VM to GND)
+M5       GP2     GP3     J6          J1             C1 (VM to GND)
+
+Motor header pin order (all five): 1=B2, 2=B1, 3=A1, 4=A2.
+MS jumper headers (J6-J10): pin 1 = MS2, pin 2 = MS1. Fitting a jumper only
+joins MS1 to MS2; nothing connects them to +3.3V or GND.
+
+=====================================================================
+4. THERMISTOR INPUTS
+=====================================================================
+J11 Hotend thermistor
+  pin 1  -> GND
+  pin 2  -> Pico GP26 (node)
+  R1 4.7k: node to +3.3V
+  C6 100nF: node to GND
+
+J12 Bed thermistor
+  pin 1  -> GND
+  pin 2  -> Pico GP27 (node)
+  R2 4.7k: node to +3.3V
+  C7 100nF: node to GND
+
+=====================================================================
+5. HEATER SIGNAL HEADERS
+=====================================================================
+J13 Bed MOSFET:     pin 1 -> Pico GP16,  pin 2 -> GND
+J14 Hotend MOSFET:  pin 1 -> Pico GP17,  pin 2 -> GND
+
+=====================================================================
+6. ENDSTOPS
+=====================================================================
+J15 Endstop:  pin 1 -> Pico GP18,  pin 2 -> GND
+J16 Endstop:  pin 1 -> Pico GP19,  pin 2 -> GND
+J17 Endstop:  pin 1 -> Pico GP20,  pin 2 -> GND
+
+=====================================================================
+7. POWER NETS AS DRAWN
+=====================================================================
++24V   : VM pin of M1, M2, M3, M4, M5
++3.3V  : VIO pin of M1-M5, R1, R2
+GND    : driver GND pins (9 and 15) on M1-M5, CLK pin of M1-M5,
+         C1-C5 (second leg), C6, C7, pin 1 of J11/J12,
+         pin 2 of J13-J17
+
+Not connected as drawn (check before building):
+- No 24V input connector, fuse or reverse-polarity protection.
+- No 24V to 5V converter; Pico VSYS and VBUS are NC.
+- Pico 3V3 (pin 36) is NC, so the +3.3V net has no source.
+- All Pico GND pins and ADC_VREF are NC.
+- Driver PDN_UART pins are NC (standalone mode).
+- Free Pico pins: GP0, GP12, GP13, GP14, GP15, GP21, GP22, GP28.

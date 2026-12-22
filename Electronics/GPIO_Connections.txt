@@ -1,0 +1,51 @@
+RASPBERRY PI PICO (U1) - CONNECTIONS ONLY
+Only the connections in the schematic that touch the Pico.
+(NC = not connected in the schematic)
+
+=====================================================================
+LEFT SIDE (pins 1-20)
+=====================================================================
+ 1  GP0        NC
+ 2  GP1        EN of M1, M2, M3, M4, M5 (shared)
+ 3  GND        NC
+ 4  GP2        M5 STEP
+ 5  GP3        M5 DIR
+ 6  GP4        M4 STEP
+ 7  GP5        M4 DIR
+ 8  GND        NC
+ 9  GP6        M3 STEP
+10  GP7        M3 DIR
+11  GP8        M2 STEP
+12  GP9        M2 DIR
+13  GND        NC
+14  GP10       M1 DIR
+15  GP11       M1 STEP
+16  GP12       NC
+17  GP13       NC
+18  GND        NC
+19  GP14       NC
+20  GP15       NC
+
+=====================================================================
+RIGHT SIDE (pins 21-40)
+=====================================================================
+21  GP16       J13 pin 1 (Bed MOSFET signal)
+22  GP17       J14 pin 1 (Hotend MOSFET signal)
+23  GND        NC
+24  GP18       J15 pin 1 (Endstop)
+25  GP19       J16 pin 1 (Endstop)
+26  GP20       J17 pin 1 (Endstop)
+27  GP21       NC
+28  GND        NC
+29  GP22       NC
+30  RUN        NC
+31  GP26       J11 pin 2 (Hotend thermistor)
+32  GP27       J12 pin 2 (Bed thermistor)
+33  AGND       NC
+34  GP28       NC
+35  ADC_VREF   NC
+36  3V3        NC
+37  3V3_EN     NC
+38  GND        NC
+39  VSYS       NC
+40  VBUS       NC
