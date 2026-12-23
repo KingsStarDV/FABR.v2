@@ -1,0 +1,14 @@
+Belt Guide Idler + Belt Guide Idler MI    = 35g+35g
+
+Hotend Mount (x4)                         = 10gm x 4
+
+Moving Idler + Moving Idler 2             = 29g+31g
+
+Stepper Motor Bracket (x2)                = 11g x 2
+
+XY Carriage                               = 39g
+
+XY Rod Holder (x2)                        = 16g x 2
+
+Z Motor Bracket (x2)                      = 43g x 2
+
