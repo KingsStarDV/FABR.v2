@@ -17,16 +17,16 @@ I got the idea to build this after seeing that there arent really COREXY builds 
 
 - It can print in PLA and PETG. 
 
-- Currently it is manually levelled but soon it will be auto levelling. 
+- Currently it is manually levelled but soon it will be auto levelling.
+
+Building this requires for 3d printed parts. 
+All files are in CAD/STL . 
+
+After Printing all parts you need to assemble everything together. 
 
 --- 
 
-<h3> Assembly </h3> 
 
-
-The motion system assembly is pretty easy, since the printer is designed to be easily assembeled. 
-
-Just get all the parts printed in the STL folder and go through the CAD model once and everything will just fit together. 
 
 <h3> Controller and Wiring </h3> 
 
