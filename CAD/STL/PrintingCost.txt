@@ -12,3 +12,4 @@ XY Rod Holder (x2)                        = 16g x 2
 
 Z Motor Bracket (x2)                      = 43g x 2
 
+Z axis Carriage (x2)                      = 50g x 2
