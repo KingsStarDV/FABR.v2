@@ -62,6 +62,29 @@ To control the hotend and heated bed, I will be using MOS25.
 
 ---
 
+<h3> Firmware & Slicer </h3> 
+
+The final steps include uploading the code to the controller board. 
+
+I have compiled the MARLIN code, already. However the setup can edited using the config and adv_config files.
+After editing you will have to use a compiler to compile all the code. 
+
+Then use any appropriate software to upload the code to the Raspberry Pi Pico. I m using PlatformIO extension with VS Code to compile the code and upload it. 
+
+Now you need a slicer to generate the GCodes for the print. 
+
+As for the slicer, I m thinking to use OCRASLICER. It is free to use and has a wide range of tunning settings. 
+
+Download OcraSlicer From Their Webpage- https://orca-slicer.com/#dl 
+
+After Downloading, setup the app. 
+
+You will also need Printrun. Printrun is a software that runs on your computer and sends the gcode commands to the printer's controller board. 
+You can find Printrun in my repo. 
+
+
+
+
 
 
 
